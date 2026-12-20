@@ -63,13 +63,13 @@ label input{width:auto}
 
 <script src="xlsx.full.min.js"></script>
 <script>
+  <script src="plugins.js"></script>
 (function(){
 var $=function(i){return document.getElementById(i)};
 var events=[],names={},cur=null,busy=false;
-var BS=Capacitor.registerPlugin('BarcodeScanner');
-var FS=Capacitor.registerPlugin('Filesystem');
-var SH=Capacitor.registerPlugin('Share');
-
+var BS=window.BS;
+var FS=window.FS;
+var SH=window.SH;
 function load(){
   try{events=JSON.parse(localStorage.getItem('ev')||'[]')}catch(e){events=[]}
   try{names=JSON.parse(localStorage.getItem('names')||'{}')}catch(e){names={}}
